@@ -1,0 +1,29 @@
+<odoo>
+  <record id="view_hr_leave_accrual_level_form_inherit_quarterly" model="ir.ui.view">
+    <field name="name">hr.leave.accrual.level.form.inherit.quarterly</field>
+    <field name="model">hr.leave.accrual.level</field>
+    <field name="inherit_id" ref="hr_holidays.hr_accrual_level_view_form"/>
+    <field name="arch" type="xml">
+      <xpath expr="//div[@name='yearly']" position="after">
+        <div name="quarterly" invisible="frequency != 'quarterly'"
+             class="d-flex flex-row align-items-center gap-1">
+
+          <field name="frequency" class="me-2"/>
+
+          <span class="me-1 fw-bold">Starting</span>
+          <field name="quarter_start_month" class="me-2"/>
+
+          <span class="me-1">then</span>
+          <field name="quarter_second_month" readonly="1" class="me-2"/>
+
+          <span class="me-1">,</span>
+          <field name="quarter_third_month" readonly="1" class="me-2"/>
+
+          <span class="me-1">and</span>
+          <field name="quarter_fourth_month" readonly="1" class="me-2"/>
+
+        </div>
+      </xpath>
+    </field>
+  </record>
+</odoo>
